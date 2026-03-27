@@ -1,0 +1,263 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Figtree:wght@300;400;500;600;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bright text + light pastel palette — Punjabi Film Industry Hub */
+:root {
+  --background: 0.97 0.015 280;
+  --foreground: 0.18 0.14 280;
+  --card: 0.96 0.018 290;
+  --card-foreground: 0.18 0.14 280;
+  --popover: 0.97 0.015 280;
+  --popover-foreground: 0.18 0.14 280;
+  --primary: 0.65 0.22 78;
+  --primary-foreground: 0.08 0.02 15;
+  --secondary: 0.93 0.03 320;
+  --secondary-foreground: 0.28 0.15 320;
+  --muted: 0.93 0.018 280;
+  --muted-foreground: 0.36 0.1 280;
+  --accent: 0.58 0.3 330;
+  --accent-foreground: 0.98 0.005 0;
+  --destructive: 0.55 0.22 25;
+  --destructive-foreground: 0.98 0.005 0;
+  --border: 0.88 0.025 280;
+  --input: 0.88 0.025 280;
+  --ring: 0.65 0.22 78;
+  --radius: 0.75rem;
+  --chart-1: 0.65 0.22 78;
+  --chart-2: 0.58 0.3 330;
+  --chart-3: 0.55 0.22 25;
+  --chart-4: 0.5 0.15 200;
+  --chart-5: 0.45 0.14 270;
+  --sidebar: 0.95 0.02 280;
+  --sidebar-foreground: 0.18 0.14 280;
+  --sidebar-primary: 0.65 0.22 78;
+  --sidebar-primary-foreground: 0.08 0.02 15;
+  --sidebar-accent: 0.93 0.018 280;
+  --sidebar-accent-foreground: 0.18 0.14 280;
+  --sidebar-border: 0.88 0.025 280;
+  --sidebar-ring: 0.65 0.22 78;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .gold-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.58 0.24 68),
+      oklch(0.5 0.22 60),
+      oklch(0.56 0.23 65)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.65 0.24 82),
+      oklch(0.55 0.22 68)
+    );
+  }
+
+  .fuchsia-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.55 0.3 325),
+      oklch(0.46 0.27 340)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-glow {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s
+      ease;
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 30px oklch(0.65 0.22 78 / 0.22), 0 8px 32px
+      oklch(0.8 0.04 280 / 0.35);
+    border-color: oklch(0.65 0.22 78 / 0.4);
+    transform: translateY(-3px);
+  }
+
+  .availability-available {
+    @apply border-emerald-500/40 text-emerald-700 bg-emerald-100;
+  }
+
+  .availability-busy {
+    @apply border-red-400/40 text-red-600 bg-red-50;
+  }
+
+  .availability-open {
+    @apply border-primary/40 text-primary bg-primary/10;
+  }
+
+  .film-grain {
+    position: relative;
+  }
+
+  .film-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.3;
+    z-index: 1;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(240, 230, 255, 0.45) 40%,
+      oklch(0.95 0.025 290 / 0.85) 80%,
+      oklch(0.95 0.025 290) 100%
+    );
+  }
+
+  .dept-card-glow {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dept-card-glow:hover {
+    box-shadow: 0 0 40px oklch(0.65 0.22 78 / 0.28), 0 8px 40px
+      oklch(0.8 0.04 280 / 0.4);
+    border-color: oklch(0.65 0.22 78 / 0.5) !important;
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  .shimmer-border {
+    position: relative;
+  }
+
+  .shimmer-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.65 0.22 78 / 0.6),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer-border 3s linear infinite;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .shimmer-border:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Keyframe animations */
+@keyframes shimmer-border {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-gold {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(0.65 0.22 78 / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(0.65 0.22 78 / 0.4);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
