@@ -46,7 +46,6 @@ const MOVIE_TYPES = [
   "Historical",
   "Social",
 ];
-const AVAILABILITY_OPTIONS = ["Available", "Busy", "Open to Offers"];
 
 export default function EditProfilePage() {
   const navigate = useNavigate();
@@ -76,7 +75,7 @@ export default function EditProfilePage() {
           .filter(Boolean)
       : ([] as string[]),
     previousMovies: existingProfile?.previousMovies ?? "",
-    availability: existingProfile?.availability ?? "Available",
+    availability: "Available",
     bio: existingProfile?.bio ?? "",
     profilePhotoUrl: existingProfile?.profilePhotoUrl ?? "",
     showreelUrl: existingProfile?.showreelUrl ?? "",
@@ -104,7 +103,7 @@ export default function EditProfilePage() {
             .filter(Boolean)
         : [],
       previousMovies: existingProfile.previousMovies,
-      availability: existingProfile.availability,
+      availability: "Available",
       bio: existingProfile.bio,
       profilePhotoUrl: existingProfile.profilePhotoUrl,
       showreelUrl: existingProfile.showreelUrl,
@@ -519,50 +518,24 @@ export default function EditProfilePage() {
               </Select>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="experience">
-                  Experience (years) <span className="text-destructive">*</span>
-                </Label>
-                <Input
-                  id="experience"
-                  type="number"
-                  min={0}
-                  max={60}
-                  data-ocid="editprofile.experience.input"
-                  value={form.experience}
-                  onChange={(e) =>
-                    setForm((p) => ({ ...p, experience: e.target.value }))
-                  }
-                  placeholder="e.g. 5"
-                  className="bg-background/50 border-border/60"
-                  required
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label>Availability</Label>
-                <Select
-                  value={form.availability}
-                  onValueChange={(v) =>
-                    setForm((p) => ({ ...p, availability: v }))
-                  }
-                >
-                  <SelectTrigger
-                    data-ocid="editprofile.availability.select"
-                    className="bg-background/50 border-border/60"
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="bg-popover">
-                    {AVAILABILITY_OPTIONS.map((opt) => (
-                      <SelectItem key={opt} value={opt}>
-                        {opt}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="experience">
+                Experience (years) <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="experience"
+                type="number"
+                min={0}
+                max={60}
+                data-ocid="editprofile.experience.input"
+                value={form.experience}
+                onChange={(e) =>
+                  setForm((p) => ({ ...p, experience: e.target.value }))
+                }
+                placeholder="e.g. 5"
+                className="bg-background/50 border-border/60"
+                required
+              />
             </div>
           </motion.div>
 
